@@ -1,0 +1,166 @@
+{
+  "_note": "raw 파일 → 에셋 id 매핑. 새 이미지를 넣으면 한 줄 추가하고 python3 tools/normalize-art.py 실행. id 목록은 docs/art-assets_v3.csv. 시트는 {\"src\", \"sheet\": \"grid\", \"cols\", \"rows\", \"ids\": [...]} (빈 칸은 null). 캐릭터 위치 미세 조정: scale, dx, dy. 생성 API 화풍 기준 그림은 id \"style.ref\" (srcs에 여러 장 → 2×2 시트로 묶음). 액세서리 조각은 \"overlay\": {base, cx, cy, w, front(앞에 다시 올릴 기타 영역)}로 기준 캐릭터 위에 얹음",
+  "items": [
+    {
+      "src": "ref_level_1.png",
+      "id": "stage.pebble"
+    },
+    {
+      "src": "ref_level_2.png",
+      "id": "stage.gravel"
+    },
+    {
+      "src": "ref_level_3.png",
+      "id": "stage.boulder"
+    },
+    {
+      "srcs": [
+        "ref_level_1.png",
+        "ref_level_2.png",
+        "ref_level_3.png",
+        "ref_level_4.png"
+      ],
+      "id": "style.ref"
+    },
+    {
+      "src": "12_ending_rocks.png",
+      "id": "ending.rocks"
+    },
+    {
+      "src": "13_ending_rockstar.png",
+      "id": "ending.rockstar"
+    },
+    {
+      "src": "14_ending_nadak.png",
+      "id": "ending.nadak"
+    },
+    {
+      "src": "15_ending_talrak.png",
+      "id": "ending.talrak"
+    },
+    {
+      "src": "16_ending_churak.png",
+      "id": "ending.churak"
+    },
+    {
+      "src": "17_ending_orak.png",
+      "id": "ending.orak"
+    },
+    {
+      "src": "18_ending_kwerak.png",
+      "id": "ending.kwerak"
+    },
+    {
+      "src": "19_ending_geukrak.png",
+      "id": "ending.geukrak"
+    },
+    {
+      "src": "20_ending_dosirak.png",
+      "id": "ending.dosirak"
+    },
+    {
+      "src": "metal.png",
+      "id": "boulder.metal",
+      "overlay": {
+        "base": "stage.boulder",
+        "cx": 470,
+        "cy": 740,
+        "w": 600,
+        "front": [
+          560,
+          500,
+          900,
+          960
+        ]
+      }
+    },
+    {
+      "src": "punk.png",
+      "id": "boulder.punk",
+      "overlay": {
+        "base": "stage.boulder",
+        "cx": 310,
+        "cy": 720,
+        "w": 170,
+        "front": [
+          560,
+          500,
+          900,
+          960
+        ]
+      }
+    },
+    {
+      "src": "glam.png",
+      "id": "boulder.glam",
+      "overlay": {
+        "base": "stage.boulder",
+        "cx": 480,
+        "cy": 780,
+        "w": 680,
+        "front": [
+          560,
+          500,
+          900,
+          960
+        ]
+      }
+    },
+    {
+      "src": "grunge.png",
+      "id": "boulder.grunge",
+      "overlay": {
+        "base": "stage.boulder",
+        "cx": 470,
+        "cy": 780,
+        "w": 620,
+        "front": [
+          560,
+          500,
+          900,
+          960
+        ]
+      }
+    },
+    {
+      "src": "emo.png",
+      "id": "boulder.emo",
+      "overlay": {
+        "base": "stage.boulder",
+        "cx": 300,
+        "cy": 720,
+        "w": 105,
+        "front": [
+          560,
+          500,
+          900,
+          960
+        ]
+      }
+    }
+  ],
+  "_unused": [
+    "ref_level_4.png: 돌 펑크. 진행 화면에는 안 쓰고 화풍 기준 시트(style.ref)에만 사용"
+  ],
+  "guitarColors": {
+    "_note": "짱돌 기타(빨강 원본)를 다른 색으로도 만듦 → <파일>--<색>.png. 게임은 판마다 랜덤",
+    "box": [
+      560,
+      500,
+      900,
+      960
+    ],
+    "colors": {
+      "yellow": [
+        40,
+        1.0,
+        1.18
+      ],
+      "blue": [
+        150,
+        0.95,
+        1.0
+      ]
+    }
+  }
+}

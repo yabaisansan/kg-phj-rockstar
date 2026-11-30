@@ -1,0 +1,207 @@
+{
+  "version": 2,
+  "title": "락스타 키우기",
+  "stats": {
+    "visible": [
+      {
+        "id": "energy",
+        "label": "에너지",
+        "emoji": "🔥",
+        "desc": "빠르고 시끄러움",
+        "min": 0,
+        "max": 10,
+        "start": 0
+      },
+      {
+        "id": "rebel",
+        "label": "반항",
+        "emoji": "🖤",
+        "desc": "비주류, 거침",
+        "min": 0,
+        "max": 10,
+        "start": 0
+      },
+      {
+        "id": "mood",
+        "label": "감성",
+        "emoji": "🌀",
+        "desc": "몽환적, 실험적",
+        "min": 0,
+        "max": 10,
+        "start": 0
+      }
+    ],
+    "hidden": [
+      {
+        "id": "mental",
+        "label": "멘탈",
+        "emoji": "💔",
+        "min": 0,
+        "max": 10,
+        "start": 5
+      }
+    ]
+  },
+  "flags": [
+    {
+      "id": "clean",
+      "label": "청소"
+    },
+    {
+      "id": "game",
+      "label": "게임"
+    },
+    {
+      "id": "money",
+      "label": "돈"
+    },
+    {
+      "id": "heal",
+      "label": "힐링"
+    },
+    {
+      "id": "scandal",
+      "label": "스캔들"
+    }
+  ],
+  "grades": [
+    {
+      "id": "S",
+      "minAccuracy": 0.9,
+      "multiplier": 1.5,
+      "mental": 1,
+      "score": 10
+    },
+    {
+      "id": "A",
+      "minAccuracy": 0.75,
+      "multiplier": 1.2,
+      "mental": 0,
+      "score": 7
+    },
+    {
+      "id": "B",
+      "minAccuracy": 0.5,
+      "multiplier": 1,
+      "mental": 0,
+      "score": 4
+    },
+    {
+      "id": "F",
+      "minAccuracy": 0,
+      "multiplier": 0.5,
+      "mental": -1,
+      "score": 0
+    }
+  ],
+  "gradeRule": "미니게임 등급 배율은 직전 미니게임 이후 '선택지'로 오른 공개 스탯(양수분)에 스탯별로 적용. 보너스 = 올림(상승량 × (배율−1)), F는 −내림(상승량 × 0.5). 주사위 이벤트로 오른 스탯에는 적용하지 않음.",
+  "minigames": {
+    "soundcheck": {
+      "label": "사운드체크",
+      "desc": "바늘이 초록 구간에 들어왔을 때 탭해서 멈추기",
+      "rounds": 3,
+      "speeds": [
+        0.75,
+        1.05,
+        1.4
+      ],
+      "goodZone": [
+        0.3,
+        0.22,
+        0.16
+      ],
+      "perfectRatio": 0.4
+    },
+    "rhythm": {
+      "label": "데뷔 무대",
+      "desc": "떨어지는 음표에 맞춰 왼쪽·오른쪽 탭",
+      "durationSec": 15,
+      "difficulty": 1,
+      "lanes": {
+        "mobile": 2,
+        "desktopKeys": [
+          "KeyF",
+          "KeyJ",
+          "Space"
+        ]
+      }
+    }
+  },
+  "flow": [
+    {
+      "step": "intro",
+      "stage": "pebble"
+    },
+    {
+      "step": "act",
+      "id": "act1"
+    },
+    {
+      "step": "minigame",
+      "id": "soundcheck"
+    },
+    {
+      "step": "evolve",
+      "stage": "gravel"
+    },
+    {
+      "step": "dice",
+      "table": "tour"
+    },
+    {
+      "step": "act",
+      "id": "act2"
+    },
+    {
+      "step": "evolve",
+      "stage": "boulder"
+    },
+    {
+      "step": "dice",
+      "table": "backstage"
+    },
+    {
+      "step": "finale"
+    },
+    {
+      "step": "minigame",
+      "id": "rhythm"
+    },
+    {
+      "step": "judge"
+    }
+  ],
+  "stages": [
+    {
+      "id": "pebble",
+      "label": "돌멩이",
+      "sub": "어딘가에서 굴러들어옴",
+      "art": "stage.pebble"
+    },
+    {
+      "id": "gravel",
+      "label": "자갈",
+      "sub": "인디",
+      "art": "stage.gravel"
+    },
+    {
+      "id": "boulder",
+      "label": "짱돌",
+      "sub": "언더그라운드",
+      "art": "stage.boulder"
+    },
+    {
+      "id": "final",
+      "label": "최종 진화",
+      "sub": "엔딩 결과"
+    }
+  ],
+  "boulderArt": {
+    "_note": "짱돌 단계 이미지: 2막 오디션 의상 선택 → 액세서리 버전",
+    "outfit.studded_leather": "boulder.metal",
+    "outfit.safety_pin_jacket": "boulder.punk",
+    "outfit.sequin": "boulder.glam",
+    "outfit.flannel": "boulder.grunge",
+    "outfit.black_hoodie": "boulder.emo"
+  }
+}

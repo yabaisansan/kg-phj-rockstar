@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "title": "사내 락 페스티벌",
+  "login": false,
+  "entry": {
+    "nickname": {
+      "minLength": 1,
+      "maxLength": 12,
+      "profanityFilter": true,
+      "usedInImagePrompt": false
+    },
+    "limits": {
+      "perDevicePerDay": 2,
+      "perIpPerDay": 5
+    },
+    "manageCode": "출연 신청 시 랜덤 관리 코드를 발급해 기기(localStorage)에 저장. 이 코드로만 내 출연을 삭제할 수 있음.",
+    "snapshot": [
+      "endingId",
+      "stats",
+      "rhythmGrades",
+      "skin",
+      "bonusParts",
+      "nickname",
+      "albumArtUrl",
+      "createdAt"
+    ]
+  },
+  "ticketPower": {
+    "formula": "rarityBonus + rhythmScoreSum + statTotal + min(cheers, cheerCap) * cheerWeight",
+    "rarityBonus": "endings.json rarityTiers의 ticketBonus (레전드 50 / 레어 25 / 언커먼 10 / 커먼 0)",
+    "rhythmScoreSum": "미니게임 2회 점수 합계 (최대 20)",
+    "statTotal": "공개 스탯 3개 합계 (최대 30)",
+    "cheerCap": 30,
+    "cheerWeight": 0.5,
+    "maxCheerBonus": 15,
+    "tieBreak": "먼저 신청한 출연자 우선"
+  },
+  "cheer": {
+    "label": "응원",
+    "perDevicePerDay": 10,
+    "perEntryPerDevicePerDay": 1,
+    "perIpPerDay": 50,
+    "selfCheer": false,
+    "note": "로그인이 없어서 완벽한 중복 방지는 불가능. 응원 점수 상한(cheerCap)으로 조작 영향을 제한함."
+  },
+  "poster": {
+    "tiers": [
+      {
+        "id": "headliner",
+        "slots": 1,
+        "fontScale": 1.0
+      },
+      {
+        "id": "sub",
+        "slots": 3,
+        "fontScale": 0.6
+      },
+      {
+        "id": "main",
+        "slots": 8,
+        "fontScale": 0.4
+      },
+      {
+        "id": "rest",
+        "slots": "remaining",
+        "fontScale": 0.28
+      }
+    ],
+    "rareBadge": [
+      "legendary"
+    ],
+    "refresh": "출연 신청 또는 응원이 생길 때 즉시 재정렬"
+  },
+  "imageGeneration": {
+    "provider": "openai",
+    "who": "모든 플레이어. 장르 엔딩 11개만 생성하고, 개그 엔딩 9개는 고정 그림",
+    "config": "data/illustration.json (모델, 조합 슬롯, 한도)",
+    "endpoint": "POST /api/illustration { genre, outfit, effect }",
+    "cache": "같은 조합은 assets/gen/에 저장해 다시 생성하지 않음 (최대 11 × 6 × 3 = 198개)",
+    "fallback": "키 없음, 한도 초과, 실패 시 고정 그림(assets/art/ending__<id>.png) 또는 SVG 캐릭터"
+  },
+  "textGeneration": {
+    "provider": "openai",
+    "when": "엔딩 1회 (사전 생성 결과가 충분하면 재사용)",
+    "input": [
+      "endingName",
+      "stats",
+      "topChoiceKeywords(최대 3개)"
+    ],
+    "output": {
+      "bandName": "string(≤16)",
+      "albumTitle": "string(≤20)",
+      "trackTitles": "string[3]",
+      "criticQuote": "string(≤60)"
+    },
+    "fallback": "endings.json의 copy와 미리 만든 이름 풀 사용"
+  }
+}

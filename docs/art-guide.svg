@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" font-family="system-ui, -apple-system, 'Apple SD Gothic Neo', sans-serif">
+  <!-- 락스타 키우기 아트 정렬 가이드 (1024×1024). 모든 파츠는 이 좌표에 맞춰 그린다. -->
+  <defs>
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0H0V64" fill="none" stroke="#e6e1ee" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1024" height="1024" fill="#fbfaff"/>
+  <rect width="1024" height="1024" fill="url(#grid)"/>
+  <g fill="#9a90ad" font-size="16">
+    <text x="4" y="20">0</text><text x="252" y="20">256</text><text x="500" y="20">512</text><text x="748" y="20">768</text><text x="980" y="20">1024</text>
+    <text x="4" y="262">256</text><text x="4" y="518">512</text><text x="4" y="774">768</text>
+  </g>
+
+  <!-- 이펙트용: 캐릭터 영역 (이펙트는 이 안을 비움) -->
+  <rect x="205" y="300" width="625" height="600" fill="none" stroke="#9a90ad" stroke-width="3" stroke-dasharray="14 10"/>
+  <text x="213" y="326" font-size="20" fill="#7d7391">캐릭터 영역 · 이펙트는 비우기</text>
+
+  <!-- 머리 -->
+  <rect x="130" y="150" width="770" height="500" fill="#ff3d7f" fill-opacity=".06" stroke="#ff3d7f" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="140" y="178" font-size="24" font-weight="700" fill="#e0245f">머리 x130–900 · y150–650</text>
+
+  <!-- 돌 몸통 (stone.default 기준 실루엣) -->
+  <g transform="scale(5.12)">
+    <ellipse cx="100" cy="176" rx="58" ry="8" fill="#000" opacity=".12"/>
+    <path d="M40,132 C34,96 62,72 100,72 C142,70 168,96 162,132 C158,162 130,174 100,172 C66,174 45,162 40,132 Z" fill="#a3a3ad" fill-opacity=".55" stroke="#2b2233" stroke-width="1"/>
+  </g>
+  <text x="512" y="440" text-anchor="middle" font-size="26" font-weight="700" fill="#2b2233">돌 몸통 x205–830 · y358–891</text>
+
+  <!-- 눈 -->
+  <circle cx="420" cy="594" r="18" fill="none" stroke="#2b2233" stroke-width="4"/>
+  <circle cx="604" cy="594" r="18" fill="none" stroke="#2b2233" stroke-width="4"/>
+  <path d="M420 576V612M402 594H438M604 576V612M586 594H622" stroke="#2b2233" stroke-width="2"/>
+  <text x="512" y="550" text-anchor="middle" font-size="20" fill="#2b2233">눈 (420,594) · (604,594)</text>
+  <circle cx="512" cy="705" r="8" fill="#2b2233"/>
+  <text x="512" y="680" text-anchor="middle" font-size="18" fill="#2b2233">입 (512,705)</text>
+
+  <!-- 의상 -->
+  <rect x="205" y="745" width="625" height="155" fill="#1fb6d6" fill-opacity=".1" stroke="#1fb6d6" stroke-width="3" stroke-dasharray="10 8"/>
+  <text x="215" y="773" font-size="22" font-weight="700" fill="#0f8aa3">의상 y745–900 (목걸이류 y700–830)</text>
+
+  <!-- 소품 -->
+  <rect x="710" y="628" width="260" height="260" fill="#ffd400" fill-opacity=".14" stroke="#d4a800" stroke-width="3" stroke-dasharray="10 8"/>
+  <circle cx="840" cy="758" r="7" fill="#d4a800"/>
+  <text x="840" y="618" text-anchor="middle" font-size="22" font-weight="700" fill="#a88600">소품 중심 (840,758)</text>
+
+  <!-- 바닥 그림자 -->
+  <text x="512" y="960" text-anchor="middle" font-size="20" fill="#7d7391">바닥 그림자 y880–920 · 캔버스 1024×1024 PNG</text>
+</svg>

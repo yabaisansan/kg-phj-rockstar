@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "_note": "장르 엔딩 최종 일러스트를 OpenAI 이미지 편집으로 조합 생성. 클라이언트는 id만 보내고, 프롬프트는 서버가 이 파일로 만든다. 같은 조합은 assets/gen/에 캐시해서 한 번만 생성. 개그 엔딩 9개는 고정 그림.",
+  "promptVersion": 7,
+  "_promptVersion": "프롬프트 문구를 바꾸면 숫자를 올린다. 캐시 파일 이름에 들어가서 바뀐 프롬프트로 새로 생성됨",
+  "model": "gpt-image-1-mini",
+  "quality": "medium",
+  "size": "1024x1024",
+  "format": "webp",
+  "compression": 85,
+  "baseImage": "assets/art/stage__pebble.png",
+  "styleRef": "assets/art/style__ref.png",
+  "_styleRef": "화풍 기준 그림: raw의 ref_level_1~4를 2×2 시트로 묶은 것 (manifest id style.ref). 있으면 두 번째 참고 이미지로 같이 보낸다",
+  "limits": {
+    "globalPerDay": 100,
+    "perIpPerDay": null,
+    "_note": "새로 생성할 때만 셈. 캐시된 조합은 무료. perIpPerDay를 null로 두면 IP 제한 없음 (하루 전체 한도만 적용)"
+  },
+  "timeoutSec": 90,
+  "prompt": {
+    "intro": "Edit the first attached image (the pebble character). Turn it into a finished square illustration with a full background that reaches all four edges, with no frame or border. The pebble sits in the lower center and takes up about 60% of the image width.",
+    "body": "Keep the pebble exactly as it is in the first image: the same wide dome-shaped gray stone, the same two dot eyes and the same small smile, facing straight forward and looking directly at the viewer, centered and symmetrical. Do not change its shape, face or expression. Add each item as a simple flat piece placed right on top of the pebble, like a sticker stacked on it: hair or headwear sits on top of the stone, and the instrument or prop leans against the lower right corner of the stone, overlapping it. Keep every item simple, with few details. Nothing else is added to the pebble.",
+    "styleRefNote": "The second attached image shows four reference characters. Follow them only for how the character is built: front-facing, the same simple face, and items simply placed on top of the stone. Draw only one pebble character, not four.",
+    "style": "Cute chunky cartoon sticker style, thick dark plum outline (#2b2233), flat colors with one soft shade, subtle grain.",
+    "rules": "No text, letters, numbers, logos or watermarks anywhere. No real people, brands or landmarks.",
+    "noOutfit": "Nothing is wrapped around the stone: its lower part stays bare gray stone.",
+    "renderLead": "Render the whole image (pebble, items and background) in this genre's album-cover art style, while the pebble stays clearly recognizable:",
+    "_style": "장르에 render가 없을 때만 쓰는 기본 화풍"
+  },
+  "slots": {
+    "genre": {
+      "ko": "장르 엔딩 → 헤어, 소품, 배경, 그림체(render)",
+      "options": {
+        "metal": {
+          "look": "long straight black hair falling down both sides of the stone",
+          "prop": "a black flying-V electric guitar",
+          "background": "heavy metal concert stage with red and orange lights, smoke and amp stacks",
+          "render": "dark heavy metal album cover painting: dramatic airbrushed fantasy art, deep blacks with fiery red and orange glow, sharp jagged highlights, epic and menacing"
+        },
+        "punk": {
+          "look": "a tall red spiked mohawk",
+          "prop": "a beat-up red electric guitar",
+          "background": "back alley brick wall with neon pink and yellow graffiti shapes without words",
+          "render": "punk rock album cover: stark high-contrast graphic poster in black, red and white only, bold stencil shapes, spray-paint drips and photocopied texture, rebellious and loud"
+        },
+        "glam": {
+          "look": "huge fluffy golden 80s hair",
+          "prop": "a glittery silver microphone",
+          "background": "glam rock stage with purple curtains and a disco ball",
+          "render": "70s glam rock album cover: glossy chrome airbrush, glitter sparkles, rainbow lightning stripes, shiny metallic highlights, flamboyant"
+        },
+        "garage": {
+          "look": "short messy dark brown hair",
+          "prop": "a small vintage guitar amplifier without logo",
+          "background": "open garage with a warm bulb light, dusty amps and boxes",
+          "render": "60s garage rock gig poster: two-color screen print in orange and teal, coarse halftone dots, slightly misaligned ink layers, raw and fuzzy"
+        },
+        "hardcore": {
+          "look": "a black bandana tied around the top of the stone",
+          "prop": "a microphone with a coiled cable",
+          "background": "small packed basement club with harsh white and red lights and crowd silhouettes at the bottom edge",
+          "render": "hardcore show flyer: black and white photocopy look, harsh halftone, torn paper edges, one red accent color, aggressive"
+        },
+        "grunge": {
+          "look": "long messy brown hair with a center part",
+          "prop": "a faded sunburst electric guitar",
+          "background": "rainy gray city street at night with a chain-link fence and a street lamp",
+          "render": "90s grunge album cover: muted washed-out colors, grainy film photo texture, smudged dark vignette, lo-fi and gloomy"
+        },
+        "shoegaze": {
+          "look": "a lilac bob haircut with heavy bangs",
+          "prop": "a guitar effect pedal",
+          "background": "dreamy stage in pastel pink and purple fog with soft spotlights",
+          "render": "dreamy shoegaze album cover: soft out-of-focus pastel haze, motion blur, overexposed light leaks, hazy and floaty"
+        },
+        "britpop": {
+          "look": "a dark brown 90s bowl haircut",
+          "prop": "a tambourine",
+          "background": "sunny pub terrace with string lights, a red double-decker bus far behind",
+          "render": "90s Britpop album cover: bright cheerful pop art, bold flat colors, mod roundel target circles in red, white and blue, sunny and cheeky"
+        },
+        "emo": {
+          "look": "a black emo haircut with a long side-swept fringe",
+          "prop": "a black diary with a lock",
+          "background": "dark stage with a single pink spotlight and soft bokeh dots",
+          "render": "2000s emo album cover: moody desaturated blues and blacks, scratchy hand-drawn ink lines like notebook doodles, one pink accent, melancholic"
+        },
+        "prog": {
+          "look": "a deep purple pointed wizard hood on top of the stone",
+          "prop": "a double-neck electric guitar",
+          "background": "deep space with ringed planets, a teal and orange nebula and stars",
+          "render": "70s progressive rock album cover: surreal psychedelic oil painting, detailed cosmic fantasy landscape, flowing organic shapes, rich gradients, epic"
+        },
+        "folk": {
+          "look": "an olive green knit beanie with a pom-pom",
+          "prop": "an acoustic guitar",
+          "background": "campfire in a quiet pine forest at night",
+          "render": "folk album cover: warm hand-painted watercolor with woodcut print texture on cream paper, earthy greens and browns, cozy and gentle"
+        }
+      }
+    },
+    "outfit": {
+      "ko": "2막 오디션 의상",
+      "options": {
+        "none": {
+          "wear": ""
+        },
+        "studded_leather": {
+          "wear": "a black leather band with silver studs"
+        },
+        "safety_pin_jacket": {
+          "wear": "a black leather band with a few safety pins and a small checkered patch"
+        },
+        "sequin": {
+          "wear": "a shiny magenta sequin band"
+        },
+        "flannel": {
+          "wear": "a red plaid flannel band"
+        },
+        "black_hoodie": {
+          "wear": "a plain black hoodie-fabric band"
+        }
+      }
+    },
+    "effect": {
+      "ko": "가장 높은 스탯 → 무대 효과",
+      "options": {
+        "energy": {
+          "fx": "small flames and sparks"
+        },
+        "rebel": {
+          "fx": "purple lightning bolts and a little smoke"
+        },
+        "mood": {
+          "fx": "soft floating light orbs"
+        }
+      }
+    }
+  }
+}

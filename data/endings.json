@@ -1,0 +1,639 @@
+{
+  "version": 2,
+  "rules": {
+    "order": "specialEndings를 priority 순서대로 검사해 처음 맞는 것으로 결정. 없으면 genreRules로 결정.",
+    "conditionKinds": {
+      "flag": "플래그 횟수 (gte/lte)",
+      "choice": "해당 선택지를 골랐는지",
+      "allStats": "공개 스탯 3개 모두 범위 안인지 (gte/lte)",
+      "statTotal": "공개 스탯 합계 (gte/lte)",
+      "mental": "멘탈 값 (gte/lte)",
+      "gradeAvg": "미니게임 점수 평균 (S=10, A=7, B=4, F=0)",
+      "gradeCount": "미니게임에서 특정 등급을 받은 횟수",
+      "stat": "공개 스탯 하나의 값 (gte/lte)"
+    }
+  },
+  "rarityTiers": [
+    {
+      "id": "legendary",
+      "label": "레전드",
+      "ticketBonus": 50
+    },
+    {
+      "id": "rare",
+      "label": "레어",
+      "ticketBonus": 25
+    },
+    {
+      "id": "uncommon",
+      "label": "언커먼",
+      "ticketBonus": 10
+    },
+    {
+      "id": "common",
+      "label": "커먼",
+      "ticketBonus": 0
+    }
+  ],
+  "specialEndings": [
+    {
+      "id": "rocks",
+      "priority": 1,
+      "type": "gag",
+      "name": "락스",
+      "rarity": "legendary",
+      "when": {
+        "all": [
+          {
+            "kind": "flag",
+            "id": "clean",
+            "gte": 3
+          },
+          {
+            "kind": "choice",
+            "id": "fin_sanitize"
+          }
+        ]
+      },
+      "copy": "세상에서 가장 깨끗한 사운드. 공연이 끝나면 무대에서 레몬향이 난다.",
+      "skin": {
+        "base": "stone.bleached",
+        "outfit": "outfit.detergent_bottle",
+        "prop": "prop.mop_mic",
+        "background": "bg.white_tiles",
+        "effect": "effect.bubbles"
+      },
+      "albumArt": {
+        "palette": [
+          "#FFFFFF",
+          "#C8F5E8",
+          "#7FD8C8"
+        ],
+        "prompt": "pristine minimal album cover, white bathroom tiles, floating soap bubbles, sparkling clean surfaces, pastel mint light, no text, no logos"
+      },
+      "art": "ending.rocks"
+    },
+    {
+      "id": "rockstar",
+      "priority": 2,
+      "type": "gag",
+      "name": "락스타",
+      "rarity": "legendary",
+      "when": {
+        "all": [
+          {
+            "kind": "allStats",
+            "gte": 7
+          },
+          {
+            "kind": "gradeAvg",
+            "gte": 8.5
+          }
+        ]
+      },
+      "copy": "돌멩이가 사람이 됐다. 피부는 아직 돌이다.",
+      "skin": {
+        "base": "human.rockstar",
+        "prop": "prop.stone_necklace",
+        "background": "bg.stadium",
+        "effect": "effect.spotlight"
+      },
+      "note": "인간 형태는 다른 파츠를 쓰지 않는 통짜 일러스트. 화풍이 갑자기 극사실로 바뀌는 것 자체가 개그 포인트.",
+      "albumArt": {
+        "palette": [
+          "#111111",
+          "#D4AF37",
+          "#FFFFFF"
+        ],
+        "prompt": "epic stadium rock album cover, golden spotlight beams, smoke, dramatic dark background, cinematic, no text, no logos, no real people"
+      },
+      "art": "ending.rockstar"
+    },
+    {
+      "id": "nadak",
+      "priority": 3,
+      "type": "gag",
+      "name": "나락",
+      "rarity": "rare",
+      "when": {
+        "kind": "mental",
+        "lte": 0
+      },
+      "copy": "멘탈이 바닥나는 순간 플래시가 터졌다. 그 표정 그대로 1면.",
+      "skin": {
+        "base": "stone.cracked",
+        "background": "bg.pit",
+        "effect": "effect.mono_filter"
+      },
+      "albumArt": {
+        "palette": [
+          "#000000",
+          "#3A3A3A",
+          "#8A8A8A"
+        ],
+        "prompt": "bleak monochrome album cover, deep dark pit, single small falling rock, grainy film texture, no text, no logos"
+      },
+      "art": "ending.nadak"
+    },
+    {
+      "id": "talrak",
+      "priority": 4,
+      "type": "gag",
+      "name": "탈락",
+      "rarity": "uncommon",
+      "when": {
+        "kind": "gradeCount",
+        "grade": "F",
+        "gte": 2
+      },
+      "copy": "심사위원 전원 X. 하지만 패자부활전이 있을지도?",
+      "skin": {
+        "base": "stone.default",
+        "prop": "prop.x_stamp",
+        "background": "bg.audition_stage",
+        "effect": "effect.buzzer"
+      },
+      "albumArt": {
+        "palette": [
+          "#E53935",
+          "#FFFFFF",
+          "#212121"
+        ],
+        "prompt": "audition show stage album cover, giant red X lights, empty judge chairs, dramatic, no text, no logos"
+      },
+      "art": "ending.talrak"
+    },
+    {
+      "id": "churak",
+      "priority": 5,
+      "type": "gag",
+      "name": "추락",
+      "rarity": "uncommon",
+      "when": {
+        "all": [
+          {
+            "kind": "flag",
+            "id": "scandal",
+            "gte": 1
+          },
+          {
+            "kind": "statTotal",
+            "gte": 20
+          }
+        ]
+      },
+      "copy": "차트 1위 다음 날, 바닥까지 직행.",
+      "skin": {
+        "base": "stone.default",
+        "eyes": "eyes.sunglasses_hiding",
+        "background": "bg.news_headline",
+        "effect": "effect.camera_flash"
+      },
+      "albumArt": {
+        "palette": [
+          "#FFEB3B",
+          "#212121",
+          "#F44336"
+        ],
+        "prompt": "tabloid scandal album cover, flashing paparazzi lights, falling star, newspaper collage texture without readable text, no logos"
+      },
+      "art": "ending.churak"
+    },
+    {
+      "id": "orak",
+      "priority": 6,
+      "type": "gag",
+      "name": "오락",
+      "rarity": "uncommon",
+      "when": {
+        "kind": "flag",
+        "id": "game",
+        "gte": 2
+      },
+      "copy": "무대보다 랭킹전이 더 중요했다.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.gaming_headset",
+        "prop": "prop.joystick",
+        "background": "bg.arcade"
+      },
+      "albumArt": {
+        "palette": [
+          "#7C4DFF",
+          "#00E5FF",
+          "#FF4081"
+        ],
+        "prompt": "retro arcade pixel art album cover, neon game screens, joystick, synthwave glow, no text, no logos"
+      },
+      "art": "ending.orak"
+    },
+    {
+      "id": "kwerak",
+      "priority": 7,
+      "type": "gag",
+      "name": "쾌락",
+      "rarity": "uncommon",
+      "when": {
+        "kind": "flag",
+        "id": "money",
+        "gte": 2
+      },
+      "copy": "음악은 모르겠고 일단 샴페인.",
+      "skin": {
+        "base": "stone.default",
+        "outfit": "outfit.gold_chain",
+        "prop": "prop.champagne",
+        "background": "bg.yacht",
+        "effect": "effect.money_rain"
+      },
+      "albumArt": {
+        "palette": [
+          "#D4AF37",
+          "#1B1B1B",
+          "#F5E6C8"
+        ],
+        "prompt": "luxury excess album cover, champagne splash, gold coins, yacht at sunset, glossy, no text, no logos"
+      },
+      "art": "ending.kwerak"
+    },
+    {
+      "id": "geukrak",
+      "priority": 8,
+      "type": "gag",
+      "name": "극락",
+      "rarity": "uncommon",
+      "when": {
+        "kind": "flag",
+        "id": "heal",
+        "gte": 2
+      },
+      "copy": "번뇌가 사라지자 음악도 사라졌다. 평온하다.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.halo",
+        "background": "bg.lotus_pond",
+        "effect": "effect.soft_glow"
+      },
+      "albumArt": {
+        "palette": [
+          "#FFF8E1",
+          "#F8BBD0",
+          "#A5D6A7"
+        ],
+        "prompt": "serene ambient album cover, lotus pond, soft morning light, floating petals, peaceful, no text, no logos"
+      },
+      "art": "ending.geukrak"
+    },
+    {
+      "id": "dosirak",
+      "priority": 9,
+      "type": "gag",
+      "name": "도시락",
+      "rarity": "common",
+      "when": {
+        "kind": "allStats",
+        "gte": 4,
+        "lte": 6
+      },
+      "copy": "평일엔 회사, 주말엔 합주. 반찬은 소시지.",
+      "skin": {
+        "base": "stone.default",
+        "outfit": "outfit.lanyard",
+        "prop": "prop.lunchbox",
+        "background": "bg.office"
+      },
+      "albumArt": {
+        "palette": [
+          "#90A4AE",
+          "#FFCC80",
+          "#FFFFFF"
+        ],
+        "prompt": "cozy office life album cover, lunch box on a desk, afternoon window light, warm and mundane, no text, no logos"
+      },
+      "art": "ending.dosirak"
+    }
+  ],
+  "genreRules": {
+    "special": [
+      {
+        "id": "prog",
+        "when": {
+          "kind": "allStats",
+          "gte": 6
+        }
+      },
+      {
+        "id": "folk",
+        "when": {
+          "all": [
+            {
+              "kind": "choice",
+              "id": "fin_acoustic"
+            },
+            {
+              "kind": "stat",
+              "id": "energy",
+              "lte": 2
+            }
+          ]
+        }
+      }
+    ],
+    "soloGap": 3,
+    "tieBreakOrder": [
+      "energy",
+      "rebel",
+      "mood"
+    ],
+    "method": "스탯을 높은 순으로 정렬(동점이면 tieBreakOrder). 1위가 2위보다 soloGap 이상 높으면 solo, 아니면 1위+2위 조합.",
+    "matrix": {
+      "energy": {
+        "solo": "metal",
+        "rebel": "punk",
+        "mood": "glam"
+      },
+      "rebel": {
+        "solo": "garage",
+        "energy": "hardcore",
+        "mood": "grunge"
+      },
+      "mood": {
+        "solo": "shoegaze",
+        "energy": "britpop",
+        "rebel": "emo"
+      }
+    }
+  },
+  "genreEndings": [
+    {
+      "id": "metal",
+      "type": "genre",
+      "name": "메탈",
+      "rarity": "common",
+      "copy": "볼륨 노브가 11까지 있다.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.long_hair",
+        "outfit": "outfit.studded_leather",
+        "prop": "prop.flying_v",
+        "effect": "effect.fire"
+      },
+      "albumArt": {
+        "palette": [
+          "#000000",
+          "#B71C1C",
+          "#9E9E9E"
+        ],
+        "prompt": "heavy metal album cover, volcanic fire, iron and chains, lightning, dark epic fantasy, no text, no logos"
+      },
+      "art": "ending.metal"
+    },
+    {
+      "id": "punk",
+      "type": "genre",
+      "name": "펑크",
+      "rarity": "common",
+      "copy": "코드 3개면 충분하다.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.mohawk",
+        "outfit": "outfit.safety_pin_jacket",
+        "prop": "prop.beat_up_guitar",
+        "background": "bg.graffiti"
+      },
+      "albumArt": {
+        "palette": [
+          "#FF1744",
+          "#FFEB3B",
+          "#000000"
+        ],
+        "prompt": "DIY punk zine style album cover, ripped paper collage, photocopy texture, bold neon pink and yellow, no readable text, no logos"
+      },
+      "art": "ending.punk"
+    },
+    {
+      "id": "glam",
+      "type": "genre",
+      "name": "글램락",
+      "rarity": "common",
+      "copy": "반짝이는 게 곧 음악이다.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.big_hair",
+        "eyes": "eyes.star_makeup",
+        "outfit": "outfit.sequin",
+        "effect": "effect.glitter"
+      },
+      "albumArt": {
+        "palette": [
+          "#E040FB",
+          "#FFD740",
+          "#1A237E"
+        ],
+        "prompt": "glam rock album cover, glitter and sequins, lightning bolt shapes, cosmic disco glow, no text, no logos, no real people"
+      },
+      "art": "ending.glam"
+    },
+    {
+      "id": "garage",
+      "type": "genre",
+      "name": "개러지록",
+      "rarity": "common",
+      "copy": "차고 문을 열면 그게 무대.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.messy_hair",
+        "outfit": "outfit.denim_jacket",
+        "prop": "prop.small_amp",
+        "background": "bg.garage"
+      },
+      "albumArt": {
+        "palette": [
+          "#5D4037",
+          "#FFB300",
+          "#263238"
+        ],
+        "prompt": "raw garage rock album cover, open garage door, warm bulb light, dusty amps, lo-fi film grain, no text, no logos"
+      },
+      "art": "ending.garage"
+    },
+    {
+      "id": "hardcore",
+      "type": "genre",
+      "name": "하드코어",
+      "rarity": "common",
+      "copy": "2분 안에 끝나는 분노.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.bandana",
+        "outfit": "outfit.hoodie",
+        "prop": "prop.mic_grab",
+        "effect": "effect.mosh"
+      },
+      "albumArt": {
+        "palette": [
+          "#000000",
+          "#FFFFFF",
+          "#D50000"
+        ],
+        "prompt": "hardcore album cover, high contrast black and white crowd silhouette, stage dive motion blur, red accent, no text, no logos"
+      },
+      "art": "ending.hardcore"
+    },
+    {
+      "id": "grunge",
+      "type": "genre",
+      "name": "그런지",
+      "rarity": "common",
+      "copy": "세상이 싫지만 기타는 좋다.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.long_greasy_hair",
+        "outfit": "outfit.flannel",
+        "prop": "prop.worn_guitar",
+        "background": "bg.rainy_city"
+      },
+      "albumArt": {
+        "palette": [
+          "#4E342E",
+          "#607D8B",
+          "#A1887F"
+        ],
+        "prompt": "grunge album cover, rainy gray city, faded flannel texture, washed out colors, melancholic, no text, no logos"
+      },
+      "art": "ending.grunge"
+    },
+    {
+      "id": "shoegaze",
+      "type": "genre",
+      "name": "슈게이즈",
+      "rarity": "common",
+      "copy": "관객 말고 신발을 본다.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.bangs_cover_eyes",
+        "prop": "prop.pedalboard",
+        "effect": "effect.haze"
+      },
+      "albumArt": {
+        "palette": [
+          "#F48FB1",
+          "#B39DDB",
+          "#80DEEA"
+        ],
+        "prompt": "shoegaze dream pop album cover, blurry pastel haze, soft focus, overexposed light leaks, ethereal, no text, no logos"
+      },
+      "art": "ending.shoegaze"
+    },
+    {
+      "id": "britpop",
+      "type": "genre",
+      "name": "브릿팝",
+      "rarity": "common",
+      "copy": "떼창 없이는 못 산다.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.mod_cut",
+        "outfit": "outfit.parka",
+        "prop": "prop.tambourine",
+        "background": "bg.pub_terrace"
+      },
+      "albumArt": {
+        "palette": [
+          "#1565C0",
+          "#E53935",
+          "#FAFAFA"
+        ],
+        "prompt": "90s britpop style album cover, sunny terrace with friends silhouettes, retro mod color blocks, optimistic, no text, no logos, no flags"
+      },
+      "art": "ending.britpop"
+    },
+    {
+      "id": "emo",
+      "type": "genre",
+      "name": "이모",
+      "rarity": "common",
+      "copy": "일기장을 그대로 불렀다.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.side_bangs",
+        "eyes": "eyes.eyeliner",
+        "outfit": "outfit.black_hoodie",
+        "prop": "prop.diary"
+      },
+      "albumArt": {
+        "palette": [
+          "#000000",
+          "#E91E63",
+          "#9E9E9E"
+        ],
+        "prompt": "emo album cover, empty suburban street at dusk, torn diary pages, black and pink, emotional, no readable text, no logos"
+      },
+      "art": "ending.emo"
+    },
+    {
+      "id": "prog",
+      "type": "genre",
+      "name": "프로그레시브록",
+      "rarity": "rare",
+      "copy": "곡 하나가 23분이다.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.cape_hood",
+        "prop": "prop.doubleneck_guitar",
+        "effect": "effect.cosmic"
+      },
+      "albumArt": {
+        "palette": [
+          "#311B92",
+          "#00BFA5",
+          "#FFAB00"
+        ],
+        "prompt": "progressive rock album cover, surreal floating islands, prisms and planets, intricate fantasy landscape, no text, no logos"
+      },
+      "art": "ending.prog"
+    },
+    {
+      "id": "folk",
+      "type": "genre",
+      "name": "포크",
+      "rarity": "common",
+      "copy": "통기타 하나면 된다.",
+      "skin": {
+        "base": "stone.default",
+        "head": "head.beanie",
+        "prop": "prop.acoustic_guitar",
+        "background": "bg.campfire"
+      },
+      "albumArt": {
+        "palette": [
+          "#8D6E63",
+          "#FFCC80",
+          "#33691E"
+        ],
+        "prompt": "folk album cover, campfire in a quiet forest, warm hand-drawn texture, earthy tones, no text, no logos"
+      },
+      "art": "ending.folk"
+    }
+  ],
+  "bonusParts": [
+    {
+      "when": {
+        "kind": "gradeCount",
+        "grade": "S",
+        "gte": 2
+      },
+      "part": "effect.golden_aura",
+      "label": "미니게임 2개 모두 S"
+    },
+    {
+      "when": {
+        "kind": "gradeCount",
+        "grade": "S",
+        "gte": 1
+      },
+      "part": "prop_variant.gold",
+      "label": "소품 황금 버전"
+    }
+  ]
+}

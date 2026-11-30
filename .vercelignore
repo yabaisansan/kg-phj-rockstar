@@ -1,0 +1,20 @@
+# Vercel에 올리지 않을 것 (작업 파일·문서·로컬 데이터). 여기 없는 파일은 누구나 주소로 열 수 있다.
+.env
+.data
+node_modules
+docs
+brand
+assets/raw
+assets/character
+assets/gen
+assets/*.md
+assets/*.csv
+assets/*.png
+*.psd
+DESIGN-*.md
+tools/*.py
+tools/export-*.mjs
+tools/simulate.mjs
+assets/art/*.png
+!assets/art/stage__pebble.png
+!assets/art/style__ref.png

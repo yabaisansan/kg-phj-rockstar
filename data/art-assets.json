@@ -1,0 +1,118 @@
+{
+  "version": 3,
+  "_note": "실제 아트 목록 v3. 엔딩 = 배경까지 그린 완성 일러스트 1장, 진행 화면 = 투명 배경 캐릭터. 문서 생성: node tools/export-art-prompts.mjs / 이미지 정리: python3 tools/normalize-art.py",
+  "status": {
+    "needed": "필요",
+    "draft": "시안 있음 (파일 전달 대기)",
+    "ready": "완료",
+    "api": "API 생성 (그림 불필요)"
+  },
+  "style": "Cute chunky cartoon sticker style, thick dark plum outline (#2b2233), flat colors with one soft shade, subtle grain, playful rock-and-roll mood.",
+  "rules": "No text, no letters, no readable signs, no logos, no brand names, no real people.",
+
+  "endingRules": {
+    "canvas": "1024×1024 정사각형, 배경까지 꽉 채운 완성 일러스트",
+    "size": "캐릭터는 가운데, 캔버스 가로의 55~65%. 페스티벌 썸네일(56px)에서도 알아볼 수 있게",
+    "prompt": "Square 1024x1024 full illustration with a background. The character stands in the lower middle, centered, about 60% of the canvas width, clearly readable even as a tiny thumbnail."
+  },
+  "stageRules": {
+    "canvas": "투명 배경 PNG. 돌 크기·위치는 기본 돌(stage.pebble)과 같게",
+    "prompt": "Transparent background. Character only, no background."
+  },
+  "nanoBanana": {
+    "_note": "나노 바나나(Flow)용 엔딩 프롬프트. 비율은 화면에서 1:1로 고르고, 참고 이미지를 같이 넣는다",
+    "common": "Use the attached reference images and match their illustration style exactly. If the character is the gray pebble, keep the same round gray pebble body and proportions as the pebble reference; face, hair and outfit follow the description. Square 1:1 illustration that fills the whole frame, with a full background. The character stands in the lower center and takes up about 60% of the image width, clearly readable even as a tiny thumbnail. Absolutely no text, letters, numbers, logos, signs or watermarks anywhere in the image. No real people, no real brands.",
+    "fixCommon": "Edit the attached image. Keep the scene, character, colors and illustration style exactly the same. Do not add any text. Only change this:",
+    "restyle": "Redraw the first attached image in the exact illustration style of the second attached image: thick dark plum outline, flat colors with one soft shade, subtle grain. Keep the composition, character, pose and background of the first image the same. No text anywhere."
+  },
+  "editPrefix": "Edit the attached image. Keep everything exactly the same: the pebble's size, shape, position, hair, sunglasses, smile and guitar. Only add one small accessory:",
+
+  "stages": [
+    { "id": "stage.pebble", "ko": "돌멩이 (시작)", "status": "ready", "src": "ref_level_1.png",
+      "prompt": "A cute round gray pebble character, wide soft oval, glossy highlight on the upper left, a few darker speckles, two small black dot eyes and a tiny curved smile, no arms, no legs." },
+    { "id": "stage.gravel", "ko": "자갈 (인디)", "status": "ready", "src": "ref_level_2.png",
+      "prompt": "The same pebble with a red bandana with white polka dots tied around the top, knot and tails on the right side." },
+    { "id": "stage.boulder", "ko": "짱돌 (언더그라운드, 액세서리 전)", "status": "ready", "src": "ref_level_3.png",
+      "prompt": "The same pebble with short messy dark brown hair, black rectangular sunglasses with a white glint, a tiny smile, and a beat-up red electric guitar tilted at the lower right.",
+      "note": "게임에서는 오디션 선택에 따라 아래 액세서리 버전 5종 중 하나가 보임. 이 이미지는 편집용 원본" }
+  ],
+
+  "boulderAccessories": [
+    { "id": "boulder.metal", "outfit": "outfit.studded_leather", "ko": "짱돌 + 징 가죽 초커 (메탈)", "status": "ready",
+      "accessory": "a black leather choker with silver studs wrapped around the lower part of the pebble" },
+    { "id": "boulder.punk", "outfit": "outfit.safety_pin_jacket", "ko": "짱돌 + 옷핀·체크 패치 (펑크)", "status": "ready",
+      "accessory": "one big silver safety pin and a small black-and-white checkered patch stuck on the left side of the pebble" },
+    { "id": "boulder.glam", "outfit": "outfit.sequin", "ko": "짱돌 + 핑크 깃털 목도리 (글램)", "status": "ready",
+      "accessory": "a fluffy hot pink feather boa draped around the bottom of the pebble" },
+    { "id": "boulder.grunge", "outfit": "outfit.flannel", "ko": "짱돌 + 허리에 묶은 체크 셔츠 (그런지)", "status": "ready",
+      "accessory": "a red plaid flannel shirt tied around the bottom of the pebble like a waist tie, sleeves knotted in front" },
+    { "id": "boulder.emo", "outfit": "outfit.black_hoodie", "ko": "짱돌 + 검은 하트 배지 (이모)", "status": "ready",
+      "accessory": "a small black heart pin badge and a black studded band on the left side of the pebble" }
+  ],
+
+  "endings": [
+    { "id": "ending.metal", "ending": "metal", "ko": "메탈", "status": "api",
+      "character": "the gray pebble character with long straight black heavy-metal hair falling down both sides, fierce dot eyes, a black studded leather jacket with silver studs and a small chain around its lower part, holding a black-and-red flying-V electric guitar at the lower right",
+      "background": "heavy metal concert stage with iron truss, flames, red and orange lights, smoke and amp stacks" },
+    { "id": "ending.punk", "ending": "punk", "ko": "펑크", "status": "api",
+      "character": "the gray pebble character with a tall red spiked mohawk, a gray punk jacket covered with safety pins and patches without text around its lower part, a beat-up red electric guitar at the lower right",
+      "background": "back alley with a brick wall covered in neon pink and yellow graffiti shapes without words, a hanging lamp, a flight case and a small amp",
+      "note": "level_4(돌 펑크, 투명 배경)를 이 배경 위에 올려서 만들어도 됨" },
+    { "id": "ending.glam", "ending": "glam", "ko": "글램락", "status": "api",
+      "character": "the gray pebble character with huge fluffy golden 80s glam hair, star-shaped eye makeup (pink star around the left eye, blue star around the right eye), a shiny magenta sequin outfit around its lower part, glitter sparkles around",
+      "background": "glam rock stage with purple curtains, a disco ball, a big star-shaped marquee light and a round glowing stage" },
+    { "id": "ending.garage", "ending": "garage", "ko": "개러지록", "status": "api",
+      "character": "the gray pebble character with short messy dark brown hair, a blue denim jacket around its lower part, a small vintage guitar amplifier without logo at the lower right",
+      "background": "open garage with a warm bulb light, dusty amps, shelves of boxes and a guitar case" },
+    { "id": "ending.hardcore", "ending": "hardcore", "ko": "하드코어", "status": "api",
+      "character": "the gray pebble character with a red polka-dot bandana on the forehead, angry eyebrows, a wide open shouting mouth, a dark gray hoodie around its lower part, gripping a handheld microphone with a coiled cable at the lower right, comic impact bursts around",
+      "background": "small packed basement club, harsh white and red lights, crowd silhouettes with raised fists at the bottom edge" },
+    { "id": "ending.grunge", "ending": "grunge", "ko": "그런지", "status": "api",
+      "character": "the gray pebble character with long messy greasy brown hair with a center part, sleepy half-closed eyes, a red plaid flannel shirt around its lower part, a worn faded sunburst electric guitar at the lower right",
+      "background": "rainy gray city street at night with a chain-link fence, a street lamp and puddles, washed out colors" },
+    { "id": "ending.shoegaze", "ending": "shoegaze", "ko": "슈게이즈", "status": "api",
+      "character": "the gray pebble character with a lilac bob haircut and heavy bangs fully covering its eyes, a shy tiny smile, a guitar pedalboard with colorful pedals at the lower right",
+      "background": "dreamy stage drowned in pastel pink and purple fog with soft spotlights and faint amps" },
+    { "id": "ending.britpop", "ending": "britpop", "ko": "브릿팝", "status": "api",
+      "character": "the gray pebble character with a dark brown 90s mod bowl haircut, a cheeky smirk, an olive green mod parka around its lower part, a tambourine at the lower right",
+      "background": "sunny pub terrace with string lights and pint glasses, a red double-decker bus passing far behind, no landmarks" },
+    { "id": "ending.emo", "ending": "emo", "ko": "이모", "status": "api",
+      "character": "the gray pebble character with a black emo haircut and long side-swept fringe covering one eye, winged eyeliner, a sad frown, a black hoodie with a small black heart badge, a black diary with a lock at the lower right",
+      "background": "dark stage with a single pink spotlight and soft bokeh dots" },
+    { "id": "ending.prog", "ending": "prog", "ko": "프로그레시브록", "status": "api",
+      "character": "the gray pebble character wrapped in a deep purple wizard hooded cape with a pointed hood tip, the face visible, a serene smile, a double-neck electric guitar at the lower right",
+      "background": "deep space with ringed planets, swirling teal and orange nebula and stars" },
+    { "id": "ending.folk", "ending": "folk", "ko": "포크", "status": "api",
+      "character": "the gray pebble character with an olive green knit beanie with a pom-pom, a gentle smile, an acoustic guitar at the lower right",
+      "background": "campfire in a quiet pine forest at night, warm glow" },
+
+    { "id": "ending.rocks", "ending": "rocks", "ko": "락스", "status": "ready",
+      "character": "a cute white plastic detergent bottle character with a blue cap and the same dot eyes and smile, holding a mop with a microphone taped on top, soap bubbles around. Plain label without any text, not resembling any real product",
+      "background": "spotless white bathroom tiles with soft mint light" },
+    { "id": "ending.rockstar", "ending": "rockstar", "ko": "락스타", "status": "ready",
+      "character": "a lanky human-shaped cartoon punk rock star whose skin is gray pebble stone with darker speckles, a glossy highlight and a tiny crack, about 5 to 6 heads tall, short spiky dark hair, eyes shut, singing loudly into a microphone stand, right fist punched up to the sky, legs spread wide, black studded vest with patches over a white tank top, ripped black jeans, sneakers, a beat-up red electric guitar slung on the body",
+      "background": "dark concert stage with blue and orange spotlights, truss, a drum kit and crowd silhouettes with horns-up hands",
+      "note": "팔다리 있는 돌 피부 인간 시안을 락스타로 사용 (실사 예외 폐지)" },
+    { "id": "ending.nadak", "ending": "nadak", "ko": "나락", "status": "ready",
+      "character": "the gray pebble character with black rectangular sunglasses and a nervous wavy mouth, camera flash bursts around",
+      "background": "tabloid newspaper collage with blurred unreadable text blocks and photo boxes, paparazzi cameras" },
+    { "id": "ending.talrak", "ending": "talrak", "ko": "탈락", "status": "ready",
+      "character": "the gray pebble character with a shocked face (wide dot eyes, small open mouth), a big red X stamp mark at the lower right",
+      "background": "TV audition show stage with red X lights on the back wall, an empty judge desk and red alarm lights in the corners" },
+    { "id": "ending.churak", "ending": "churak", "ko": "추락", "status": "ready",
+      "character": "the gray pebble character, slightly darker, with a jagged crack from the top, blank dazed eyes and a flat mouth, sitting at the bottom of the pit, large enough to read as a thumbnail",
+      "background": "deep dark pit seen from above, rocky walls, entirely grayscale" },
+    { "id": "ending.orak", "ending": "orak", "ko": "오락", "status": "ready",
+      "character": "the gray pebble character with a purple gaming headset with a mic boom, a happy smile, a retro arcade joystick with a red ball top at the lower right",
+      "background": "neon retro arcade with game cabinets, purple and cyan glow" },
+    { "id": "ending.kwerak", "ending": "kwerak", "ko": "쾌락", "status": "ready",
+      "character": "the gray pebble character with smug half-closed eyes, a thick gold chain necklace with a round coin medallion around its lower part, a champagne bottle without label spraying foam at the lower right, paper money bills without text falling around",
+      "background": "luxury party with a disco ball, confetti, an ice bucket and purple and gold glow" },
+    { "id": "ending.geukrak", "ending": "geukrak", "ko": "극락", "status": "ready",
+      "character": "the gray pebble character with peacefully closed eyes and a calm smile, a glowing golden halo above, sitting in a big pink lotus flower",
+      "background": "serene lotus pond with lily pads, pink clouds and soft golden sun rays" },
+    { "id": "ending.dosirak", "ending": "dosirak", "ko": "도시락", "status": "ready",
+      "character": "a stainless steel Korean lunch box character with the same dot eyes and smile on its lid, the lid half open showing rice, sausages, egg roll and broccoli",
+      "background": "cozy office desk by a window with afternoon light, a monitor, a plant, sticky notes and a coffee mug" }
+  ]
+}

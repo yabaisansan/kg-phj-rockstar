@@ -1,0 +1,19 @@
+{
+  "regions": ["hnd1"],
+  "functions": {
+    "api/*.js": {
+      "maxDuration": 120,
+      "includeFiles": "{data/**,engine/**,assets/art/stage__pebble.png,assets/art/style__ref.png}"
+    }
+  },
+  "headers": [
+    {
+      "source": "/assets/art/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
+    },
+    {
+      "source": "/(src|data|engine)/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+    }
+  ]
+}

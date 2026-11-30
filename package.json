@@ -1,0 +1,18 @@
+{
+  "name": "rockstar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "락스타 키우기: 돌멩이를 락스타로 키우는 모바일 웹 게임 + 엔딩 일러스트 생성 API (Vercel + Upstash Redis + Vercel Blob)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "dev": "node tools/serve.mjs --lan",
+    "simulate": "node tools/simulate.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
+  }
+}

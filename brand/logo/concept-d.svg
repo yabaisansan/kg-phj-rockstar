@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 280" width="680" height="280"><style>@import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;display=swap');</style><g transform="translate(30,116) scale(0.42)">
+  
+  <path d="M18,112 C10,62 50,20 100,20 C152,20 190,60 184,108 C181,132 160,140 100,140 C42,140 20,134 18,112 Z" fill="#A29EAA"/>
+  <path d="M22,118 C62,130 150,128 182,104 C180,132 158,139 100,139 C44,139 24,133 22,118 Z" fill="#86828F" opacity=".75"/>
+  <circle cx="150" cy="56" r="4" fill="#7D7987"/><circle cx="160" cy="72" r="3" fill="#7D7987"/><circle cx="44" cy="106" r="4" fill="#7D7987"/><circle cx="160" cy="112" r="5" fill="#7D7987"/>
+  <ellipse cx="66" cy="46" rx="22" ry="10" transform="rotate(-20 66 46)" fill="#fff" opacity=".85"/>
+  <ellipse cx="40" cy="70" rx="7" ry="5" transform="rotate(-35 40 70)" fill="#fff" opacity=".8"/>
+  <circle cx="78" cy="80" r="6.5" fill="#2B2233"/><circle cx="122" cy="80" r="6.5" fill="#2B2233"/><path d="M90,98 Q100,107 110,98" stroke="#2B2233" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M18,112 C10,62 50,20 100,20 C152,20 190,60 184,108 C181,132 160,140 100,140 C42,140 20,134 18,112 Z" fill="none" stroke="#2B2233" stroke-width="7" stroke-linejoin="round"/>
+  
+</g><path d="M134,150 l14,10 l-14,10" stroke="#FF3D7F" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(162,92) scale(0.6)">
+  
+  <path d="M18,112 C10,62 50,20 100,20 C152,20 190,60 184,108 C181,132 160,140 100,140 C42,140 20,134 18,112 Z" fill="#A29EAA"/>
+  <path d="M22,118 C62,130 150,128 182,104 C180,132 158,139 100,139 C44,139 24,133 22,118 Z" fill="#86828F" opacity=".75"/>
+  <circle cx="150" cy="56" r="4" fill="#7D7987"/><circle cx="160" cy="72" r="3" fill="#7D7987"/><circle cx="44" cy="106" r="4" fill="#7D7987"/><circle cx="160" cy="112" r="5" fill="#7D7987"/>
+  <ellipse cx="66" cy="46" rx="22" ry="10" transform="rotate(-20 66 46)" fill="#fff" opacity=".85"/>
+  <ellipse cx="40" cy="70" rx="7" ry="5" transform="rotate(-35 40 70)" fill="#fff" opacity=".8"/>
+  <circle cx="78" cy="80" r="6.5" fill="#2B2233"/><circle cx="122" cy="80" r="6.5" fill="#2B2233"/><path d="M90,98 Q100,107 110,98" stroke="#2B2233" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <path d="M18,112 C10,62 50,20 100,20 C152,20 190,60 184,108 C181,132 160,140 100,140 C42,140 20,134 18,112 Z" fill="none" stroke="#2B2233" stroke-width="7" stroke-linejoin="round"/>
+  
+</g><path d="M298,150 l14,10 l-14,10" stroke="#FF3D7F" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(330,44) scale(0.88)">
+  <path d="M64,34 L72,-6 L86,26 L98,-14 L110,26 L124,-6 L134,34 Z" fill="#FF3D7F" stroke="#2B2233" stroke-width="5.95" stroke-linejoin="round"/>
+  <path d="M18,112 C10,62 50,20 100,20 C152,20 190,60 184,108 C181,132 160,140 100,140 C42,140 20,134 18,112 Z" fill="#A29EAA"/>
+  <path d="M22,118 C62,130 150,128 182,104 C180,132 158,139 100,139 C44,139 24,133 22,118 Z" fill="#86828F" opacity=".75"/>
+  <circle cx="150" cy="56" r="4" fill="#7D7987"/><circle cx="160" cy="72" r="3" fill="#7D7987"/><circle cx="44" cy="106" r="4" fill="#7D7987"/><circle cx="160" cy="112" r="5" fill="#7D7987"/>
+  <ellipse cx="66" cy="46" rx="22" ry="10" transform="rotate(-20 66 46)" fill="#fff" opacity=".85"/>
+  <ellipse cx="40" cy="70" rx="7" ry="5" transform="rotate(-35 40 70)" fill="#fff" opacity=".8"/>
+  <rect x="58" y="70" width="38" height="24" rx="9" fill="#111"/><rect x="104" y="70" width="38" height="24" rx="9" fill="#111"/><rect x="94" y="77" width="12" height="5" fill="#111"/><path d="M66,76 L78,76" stroke="#fff" stroke-width="3" opacity=".7" stroke-linecap="round"/><path d="M88,106 Q100,116 112,106" stroke="#2B2233" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M18,112 C10,62 50,20 100,20 C152,20 190,60 184,108 C181,132 160,140 100,140 C42,140 20,134 18,112 Z" fill="none" stroke="#2B2233" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M176,2 Q176,18 192,18 Q176,18 176,34 Q176,18 160,18 Q176,18 176,2 Z" fill="#FFD400"/><path d="M24,21 Q24,30 33,30 Q24,30 24,39 Q24,30 15,30 Q24,30 24,21 Z" fill="#37E0FF"/>
+</g><text x="344.32" y="266.32" font-family="'Black Han Sans', 'Noto Sans KR', sans-serif" font-size="72" letter-spacing="0" text-anchor="middle" fill="#FF3D7F" stroke="#2B2233" stroke-width="8.64" stroke-linejoin="round">락스타 키우기</text><text x="340" y="262" font-family="'Black Han Sans', 'Noto Sans KR', sans-serif" font-size="72" letter-spacing="0" text-anchor="middle" fill="#2B2233" stroke="#2B2233" stroke-width="8.64" stroke-linejoin="round">락스타 키우기</text><text x="340" y="262" font-family="'Black Han Sans', 'Noto Sans KR', sans-serif" font-size="72" letter-spacing="0" text-anchor="middle" fill="#FFD400">락스타 키우기</text></svg>

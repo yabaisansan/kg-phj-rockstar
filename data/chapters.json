@@ -1,0 +1,574 @@
+{
+  "version": 3,
+  "rules": {
+    "acts": "막마다 장면(beat) 3개. 장면은 scenes 중 1개가 랜덤으로 나옴 (scenes가 1개면 고정 장면)",
+    "options": "장면마다 선택지 3개. 단, 의상 장면은 5개이고 outfit(고른 의상 파츠)을 가짐. 고른 의상은 이후 진행 중 캐릭터에 입혀짐",
+    "effects": "stats는 공개 스탯 변화량, mental은 멘탈 변화량, flag는 플래그 +1, react는 고른 직후 보여줄 한 줄 반응",
+    "dice": "dice가 있는 선택지는 고르면 주사위를 굴려 need 이상이면 success, 아니면 fail 효과를 적용"
+  },
+  "acts": [
+    {
+      "id": "act1",
+      "title": "1막 · 연습실",
+      "place": "연습실",
+      "beats": [
+        {
+          "scenes": [
+            {
+              "id": "a1b1s1",
+              "text": "길가에 굴러다니던 돌멩이 앞에 누군가 버리고 간 기타가 있다.",
+              "options": [
+                {
+                  "id": "a1b1s1_a",
+                  "text": "코드 3개로 최대한 빠르게 긁는다",
+                  "stats": {
+                    "energy": 2
+                  },
+                  "react": "손가락에서 불이 났다. 동네 개들이 같이 짖는다."
+                },
+                {
+                  "id": "a1b1s1_b",
+                  "text": "줄 하나로 우울한 멜로디를 만든다",
+                  "stats": {
+                    "mood": 2
+                  },
+                  "react": "지나가던 고양이가 멈춰서 끝까지 들었다."
+                },
+                {
+                  "id": "a1b1s1_c",
+                  "text": "일단 기타를 반짝반짝 닦는다",
+                  "flag": "clean",
+                  "mental": 1,
+                  "react": "새 기타처럼 빛난다. 연주는 내일 하자."
+                }
+              ]
+            },
+            {
+              "id": "a1b1s2",
+              "text": "전봇대에 밴드 멤버 모집 전단을 붙이려 한다. 뭐라고 쓸까?",
+              "options": [
+                {
+                  "id": "a1b1s2_a",
+                  "text": "\"착한 사람 사절\"",
+                  "stats": {
+                    "rebel": 2
+                  },
+                  "react": "이상한 사람들만 연락이 왔다. 마음에 든다."
+                },
+                {
+                  "id": "a1b1s2_b",
+                  "text": "\"같이 떼창할 친구 구함\"",
+                  "stats": {
+                    "mood": 2
+                  },
+                  "react": "동네 합창단 할머니들이 단체로 연락하셨다."
+                },
+                {
+                  "id": "a1b1s2_c",
+                  "text": "\"게임 같이 할 사람도 환영\"",
+                  "flag": "game",
+                  "mental": 1,
+                  "react": "게임 친구만 잔뜩 모였다. 악기는 아무도 없다."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scenes": [
+            {
+              "id": "a1b2s1",
+              "text": "처음으로 합주실을 예약하려는데 남은 시간이 새벽 3시뿐이다.",
+              "options": [
+                {
+                  "id": "a1b2s1_a",
+                  "text": "합주실 대신 지하주차장에서 친다",
+                  "stats": {
+                    "rebel": 2
+                  },
+                  "mental": -1,
+                  "react": "경비 아저씨에게 쫓겨났다. 그래도 울림은 최고였다."
+                },
+                {
+                  "id": "a1b2s1_b",
+                  "text": "새벽 3시에 맞춰 풀파워로 합주한다",
+                  "stats": {
+                    "energy": 2
+                  },
+                  "react": "정신을 차려보니 해가 떠 있었다."
+                },
+                {
+                  "id": "a1b2s1_c",
+                  "text": "예약은 포기하고 PC방에서 밤을 새운다",
+                  "flag": "game",
+                  "stats": {
+                    "energy": -1
+                  },
+                  "mental": 1,
+                  "react": "랭크가 올랐다. 실력은 그대로다."
+                }
+              ]
+            },
+            {
+              "id": "a1b2s2",
+              "text": "옆 연습실 밴드 소리가 너무 크다.",
+              "options": [
+                {
+                  "id": "a1b2s2_a",
+                  "text": "볼륨 대결을 신청한다",
+                  "dice": {
+                    "need": 4,
+                    "success": {
+                      "stats": {
+                        "energy": 3,
+                        "rebel": 1
+                      },
+                      "react": "옆 방 밴드가 문을 열고 박수를 쳤다."
+                    },
+                    "fail": {
+                      "stats": {
+                        "energy": 1
+                      },
+                      "mental": -1,
+                      "react": "우리 앰프가 먼저 터졌다…"
+                    }
+                  }
+                },
+                {
+                  "id": "a1b2s2_b",
+                  "text": "벽 너머 소리에 화음을 얹는다",
+                  "stats": {
+                    "mood": 2
+                  },
+                  "react": "의외로 잘 어울렸다. 합동 공연 제안을 받았다."
+                },
+                {
+                  "id": "a1b2s2_c",
+                  "text": "명상 앱을 켜고 마음을 다스린다",
+                  "flag": "heal",
+                  "mental": 2,
+                  "react": "마음이 고요해졌다. 옆방은 여전히 시끄럽다."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scenes": [
+            {
+              "id": "a1b3s1",
+              "text": "첫 데모 녹음. 녹음기는 하나뿐이다.",
+              "options": [
+                {
+                  "id": "a1b3s1_a",
+                  "text": "드럼 소리를 최대로 키워 녹음한다",
+                  "stats": {
+                    "energy": 2
+                  },
+                  "react": "녹음기가 살짝 찌그러졌다. 소리는 박력 만점."
+                },
+                {
+                  "id": "a1b3s1_b",
+                  "text": "창밖 빗소리를 같이 녹음한다",
+                  "stats": {
+                    "mood": 2
+                  },
+                  "react": "빗소리가 주인공이 됐다. 그래도 좋다."
+                },
+                {
+                  "id": "a1b3s1_c",
+                  "text": "녹음 전에 연습실부터 대청소한다",
+                  "flag": "clean",
+                  "mental": 1,
+                  "react": "먼지가 사라지자 잡음도 사라졌다… 기분 탓이다."
+                }
+              ]
+            },
+            {
+              "id": "a1b3s2",
+              "text": "완성한 데모를 어디에 퍼뜨릴까?",
+              "options": [
+                {
+                  "id": "a1b3s2_a",
+                  "text": "동네 전봇대마다 QR코드를 붙인다",
+                  "stats": {
+                    "rebel": 2
+                  },
+                  "react": "구청에서 전화가 왔다. 조회수는 올랐다."
+                },
+                {
+                  "id": "a1b3s2_b",
+                  "text": "떡볶이집 사장님께 틀어달라고 부탁한다",
+                  "stats": {
+                    "energy": 2
+                  },
+                  "react": "손님들이 들썩였다. 서비스로 튀김을 받았다."
+                },
+                {
+                  "id": "a1b3s2_c",
+                  "text": "보험 광고 CM송 공모전에 낸다",
+                  "flag": "money",
+                  "stats": {
+                    "rebel": -2
+                  },
+                  "mental": 1,
+                  "react": "당선됐다! 통장이 두둑해졌다. 친구들이 놀린다."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "act2",
+      "title": "2막 · 첫 무대",
+      "place": "라이브 클럽",
+      "beats": [
+        {
+          "scenes": [
+            {
+              "id": "a2b1s1",
+              "kind": "outfit",
+              "text": "클럽 오디션 날. 어떤 모습으로 무대에 오를까?",
+              "options": [
+                {
+                  "id": "a2b1_metal",
+                  "text": "징 박힌 가죽재킷에 쇠사슬을 두른다",
+                  "outfit": "outfit.studded_leather",
+                  "stats": {
+                    "energy": 2
+                  },
+                  "react": "걸을 때마다 쇠사슬이 철컹거린다. 심사위원이 귀를 막았다."
+                },
+                {
+                  "id": "a2b1_punk",
+                  "text": "옷핀을 잔뜩 꽂은 재킷을 직접 만든다",
+                  "outfit": "outfit.safety_pin_jacket",
+                  "stats": {
+                    "rebel": 1,
+                    "energy": 1
+                  },
+                  "react": "손가락이 옷핀에 찔렸다. 그것도 펑크다."
+                },
+                {
+                  "id": "a2b1_glam",
+                  "text": "반짝이 스팽글 의상에 통굽 부츠를 신는다",
+                  "outfit": "outfit.sequin",
+                  "stats": {
+                    "energy": 1,
+                    "mood": 1
+                  },
+                  "react": "조명을 받자 눈이 부시다. 심사위원이 선글라스를 꺼냈다."
+                },
+                {
+                  "id": "a2b1_grunge",
+                  "text": "찢어진 체크 플란넬 셔츠를 대충 걸친다",
+                  "outfit": "outfit.flannel",
+                  "stats": {
+                    "rebel": 1,
+                    "mood": 1
+                  },
+                  "react": "옷은 찢어졌지만 분위기는 완벽했다."
+                },
+                {
+                  "id": "a2b1_emo",
+                  "text": "검은 후드티를 입고 앞머리로 눈을 가린다",
+                  "outfit": "outfit.black_hoodie",
+                  "stats": {
+                    "mood": 2
+                  },
+                  "react": "아무도 눈을 마주치지 못했다. 신비롭다."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scenes": [
+            {
+              "id": "a2b2s1",
+              "text": "공연 30분 전 대기실. 기획사 직원이 명함을 내민다.",
+              "options": [
+                {
+                  "id": "a2b2s1_a",
+                  "text": "명함을 반으로 찢는다",
+                  "stats": {
+                    "rebel": 2
+                  },
+                  "mental": -1,
+                  "react": "직원이 당황했다. 왠지 후련하다."
+                },
+                {
+                  "id": "a2b2s1_b",
+                  "text": "명함 뒤에 가사를 적어 돌려준다",
+                  "stats": {
+                    "mood": 2
+                  },
+                  "react": "직원이 그 가사를 사진 찍어 갔다."
+                },
+                {
+                  "id": "a2b2s1_c",
+                  "text": "그 자리에서 계약서에 사인한다",
+                  "flag": "money",
+                  "mental": 1,
+                  "react": "계약금으로 치킨 50마리를 샀다."
+                }
+              ]
+            },
+            {
+              "id": "a2b2s2",
+              "text": "공연 직전, 무대 조명이 고장 났다!",
+              "options": [
+                {
+                  "id": "a2b2s2_a",
+                  "text": "조명 대신 불꽃 특수효과를 터뜨린다",
+                  "dice": {
+                    "need": 5,
+                    "success": {
+                      "stats": {
+                        "energy": 3,
+                        "mood": 1
+                      },
+                      "react": "객석이 뒤집어졌다. 오늘의 하이라이트!"
+                    },
+                    "fail": {
+                      "stats": {
+                        "energy": 1
+                      },
+                      "flag": "scandal",
+                      "mental": -1,
+                      "react": "화재경보기가 울렸다. 저녁 뉴스에 나왔다."
+                    }
+                  }
+                },
+                {
+                  "id": "a2b2s2_b",
+                  "text": "관객에게 휴대폰 불빛을 켜달라고 한다",
+                  "stats": {
+                    "mood": 2
+                  },
+                  "react": "은하수 같은 객석. 다들 사진을 찍었다."
+                },
+                {
+                  "id": "a2b2s2_c",
+                  "text": "먼지 쌓인 조명을 닦아서 고쳐본다",
+                  "flag": "clean",
+                  "mental": 1,
+                  "react": "닦았더니 불이 들어왔다! 고장이 아니라 그냥 더러웠다."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "scenes": [
+            {
+              "id": "a2b3s1",
+              "text": "첫 악플이 달렸다. \"돌이 무슨 음악을 해\"",
+              "options": [
+                {
+                  "id": "a2b3s1_a",
+                  "text": "악플을 가사로 만들어 소리친다",
+                  "stats": {
+                    "rebel": 2
+                  },
+                  "mental": -1,
+                  "react": "새 곡이 생겼다. 제목은 '돌이 뭐 어때서'."
+                },
+                {
+                  "id": "a2b3s1_b",
+                  "text": "악플을 일기장에 옮겨 적는다",
+                  "stats": {
+                    "mood": 2
+                  },
+                  "mental": -1,
+                  "react": "일기장이 점점 두꺼워진다."
+                },
+                {
+                  "id": "a2b3s1_c",
+                  "text": "생방송에서 악플러를 공개 저격한다",
+                  "flag": "scandal",
+                  "stats": {
+                    "rebel": 1
+                  },
+                  "mental": -2,
+                  "react": "실시간 검색어 1위. 좋은 뜻은 아니다."
+                }
+              ]
+            },
+            {
+              "id": "a2b3s2",
+              "text": "투어 버스 트렁크에 자리가 하나 남았다.",
+              "options": [
+                {
+                  "id": "a2b3s2_a",
+                  "text": "더블 베이스 드럼을 싣는다",
+                  "stats": {
+                    "energy": 2
+                  },
+                  "react": "버스가 한쪽으로 기울었다."
+                },
+                {
+                  "id": "a2b3s2_b",
+                  "text": "이펙터 페달 12개를 싣는다",
+                  "stats": {
+                    "mood": 2
+                  },
+                  "react": "발 디딜 곳이 없다. 대신 소리는 우주까지 간다."
+                },
+                {
+                  "id": "a2b3s2_c",
+                  "text": "요가 매트와 명상 쿠션을 싣는다",
+                  "flag": "heal",
+                  "mental": 2,
+                  "react": "투어 내내 마음이 평온했다. 너무 평온했다."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diceEvents": {
+    "tour": {
+      "title": "운명의 주사위",
+      "sub": "다음 무대로 이동하는 길, 무슨 일이 생길까?",
+      "faces": [
+        {
+          "face": 1,
+          "text": "타이어 펑크! 공연 하나를 놓쳤다.",
+          "mental": -2
+        },
+        {
+          "face": 2,
+          "text": "장비를 도둑맞았다. 분노가 차오른다.",
+          "stats": {
+            "energy": -1,
+            "rebel": 1
+          }
+        },
+        {
+          "face": 3,
+          "text": "평범한 하루. 휴게소 호두과자가 맛있었다."
+        },
+        {
+          "face": 4,
+          "text": "즉석 버스킹이 대박 났다!",
+          "stats": {
+            "energy": 1,
+            "mood": 1
+          }
+        },
+        {
+          "face": 5,
+          "text": "첫 팬클럽이 생겼다! 회원은 3명.",
+          "stats": {
+            "mood": 1
+          },
+          "mental": 1
+        },
+        {
+          "face": 6,
+          "text": "휴게소에서 전설의 기타리스트를 만났다!",
+          "stats": {
+            "energy": 1,
+            "rebel": 1,
+            "mood": 1
+          }
+        }
+      ]
+    },
+    "backstage": {
+      "title": "무대 직전 주사위",
+      "sub": "데뷔 무대 10분 전…",
+      "faces": [
+        {
+          "face": 1,
+          "text": "리허설 중 마이크 스탠드에 머리를 박았다.",
+          "stats": {
+            "rebel": 1
+          },
+          "mental": -1
+        },
+        {
+          "face": 2,
+          "text": "대기실 앞에서 파파라치에게 찍혔다.",
+          "flag": "scandal"
+        },
+        {
+          "face": 3,
+          "text": "긴장을 풀려고 대기실을 청소했다.",
+          "flag": "clean"
+        },
+        {
+          "face": 4,
+          "text": "티켓 매진! 객석이 꽉 찼다.",
+          "stats": {
+            "energy": 1
+          }
+        },
+        {
+          "face": 5,
+          "text": "팬이 손편지를 건넸다.",
+          "stats": {
+            "mood": 1
+          },
+          "mental": 2
+        },
+        {
+          "face": 6,
+          "text": "전광판에 이름이 크게 떴다!",
+          "stats": {
+            "energy": 1,
+            "rebel": 1,
+            "mood": 1
+          }
+        }
+      ]
+    }
+  },
+  "finale": {
+    "id": "finale",
+    "title": "데뷔 무대",
+    "text": "드디어 데뷔 무대. 마지막 곡을 어떻게 할까?",
+    "options": [
+      {
+        "id": "fin_dive",
+        "text": "관객석으로 다이브한다",
+        "stats": {
+          "energy": 2
+        },
+        "react": "관객들이 돌을 높이 들어 올렸다."
+      },
+      {
+        "id": "fin_smash",
+        "text": "마지막 곡에서 기타를 부순다",
+        "stats": {
+          "rebel": 2
+        },
+        "mental": -1,
+        "react": "기타 조각이 기념품이 됐다."
+      },
+      {
+        "id": "fin_acoustic",
+        "text": "조명을 끄고 어쿠스틱으로 부른다",
+        "stats": {
+          "mood": 2
+        },
+        "react": "객석이 조용히 따라 불렀다."
+      },
+      {
+        "id": "fin_sanitize",
+        "text": "공연 전에 무대를 소독한다",
+        "showIf": {
+          "kind": "flag",
+          "id": "clean",
+          "gte": 1
+        },
+        "react": "무대가 반짝반짝 빛난다. 레몬향이 퍼졌다."
+      }
+    ]
+  }
+}
