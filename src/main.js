@@ -148,7 +148,7 @@ function showTitle() {
       <header class="title">
         <p class="eyebrow">키우기 시뮬레이션 · 엔딩 ${total}종</p>
         <h1>락스타<br>키우기</h1>
-        <p>어딘가에서 굴러들어온 돌멩이를 세기의 락스타로 키워보자.</p>
+        <p>어딘가에서 굴러들어온 돌멩이를<br>세기의 락스타로 키워보자.</p>
       </header>
       <div class="char hero">${artImg('stage.pebble', '돌멩이')}</div>
     </div>
@@ -501,8 +501,8 @@ function showEnding(forcedId, judgedId) {
     ${bonus.length ? `<p class="note">보너스 파츠: ${bonus.join(', ')}</p>` : ''}
     <section class="card cta">
       <h3>사내 락 페스티벌 출연 신청</h3>
-      <p class="muted small">예상 티켓 파워 <b>${tp}</b> · 출연하면 내 일러스트가 라인업에 올라가요</p>
-      <div class="field"><input id="nick" maxlength="${D.festival.entry.nickname.maxLength}" placeholder="닉네임 (최대 ${D.festival.entry.nickname.maxLength}자)" autocomplete="off"><button class="btn small" data-act="apply">신청</button></div>
+      <p class="muted small">예상 티켓 파워 <b>${tp}</b> · 출연하면 내 이름과 일러스트가 라인업에 올라가요</p>
+      <div class="field"><input id="nick" maxlength="${D.festival.entry.nickname.maxLength}" placeholder="라인업에 올라갈 이름 (최대 ${D.festival.entry.nickname.maxLength}자)" autocomplete="off"><button class="btn small" data-act="apply">신청</button></div>
       <p class="msg" id="msg"></p>
     </section>
     <div class="row">
@@ -580,7 +580,7 @@ async function showFestival(keepScroll = false) {
       <p class="eyebrow">2026 사내 락 페스티벌</p>
       <h1 class="poster-title">ROCK STONE<br>FEST</h1>
       <div class="lineup">
-        ${tiers.map((t) => `<div class="tier tier-${t.id}">${t.entries.map((e) => `<span class="act ${rare.includes(e.rarity) ? 'legend' : ''}">${esc(e.band)}</span>`).join('<span class="sep">·</span>')}</div>`).join('') || '<p class="muted">아직 출연자가 없어요. 첫 헤드라이너가 되어 보세요!</p>'}
+        ${tiers.map((t) => `<div class="tier tier-${t.id}">${t.entries.map((e) => `<span class="act ${rare.includes(e.rarity) ? 'legend' : ''}">${esc(e.nickname)}</span>`).join('<span class="sep">·</span>')}</div>`).join('') || '<p class="muted">아직 출연자가 없어요. 첫 헤드라이너가 되어 보세요!</p>'}
       </div>
       <p class="poster-foot">티켓 파워 순 라인업</p>
     </section>
@@ -593,8 +593,8 @@ async function showFestival(keepScroll = false) {
             <span class="rank">${i + 1}</span>
             <div class="mini">${thumb ? `<img src="${esc(thumb)}" alt="">` : renderCharacter({ skin: e.skin, bonus: e.bonus, palette: e.palette })}</div>
             <div class="info">
-              <b>${esc(e.band)}</b>
-              <span class="muted small">${esc(e.nickname)} · ${esc(e.endingName)} ${mine ? '<em class="tag">내 무대</em>' : ''}</span>
+              <b>${esc(e.nickname)}</b>
+              <span class="muted small">${esc(e.band)} · ${esc(e.endingName)} ${mine ? '<em class="tag">내 무대</em>' : ''}</span>
               <span class="small">티켓 파워 ${e.tp}</span>
             </div>
             <div class="acts">
