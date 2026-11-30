@@ -399,3 +399,12 @@ p { margin: 0; }
 /* 첫 화면 돌멩이 1.7배 (그림 여백은 그대로 두고 돌을 중심으로 확대) */
 .title-screen .char.hero img.art { transform: scale(1.7); transform-origin: 48% 64%; }
 .title-screen .char.hero { margin: 16px auto 8px; }
+
+/* 11위부터: 이름만 두 줄씩 */
+.more-ranks { background: var(--canvas); }
+.name-list { margin: 0; padding: 0; list-style-position: inside; columns: 2; column-gap: 20px; font-family: var(--ui); font-weight: 900; font-size: 15px; }
+.name-list li { break-inside: avoid; padding: 5px 0; border-bottom: 1px dashed #bbb; }
+.name-list li::marker { font-size: 13px; color: #555; }
+.name-list li span { overflow-wrap: anywhere; }
+.name-list li.mine { background: var(--yellow); }
+.name-list li .del { margin-left: 6px; }

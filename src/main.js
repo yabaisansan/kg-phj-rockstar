@@ -551,6 +551,7 @@ async function applyFestival() {
 }
 
 // ───────── 페스티벌 (서버에 저장, 모두가 같은 라인업) ─────────
+const CARD_RANKS = 10; // 이 순위까지 카드, 그 아래는 이름만
 async function showFestival(keepScroll = false) {
   const y = window.scrollY;
   if (!keepScroll) {
@@ -586,6 +587,7 @@ async function showFestival(keepScroll = false) {
     </section>
     <ul class="entries">
       ${list
+        .slice(0, CARD_RANKS)
         .map((e, i) => {
           const mine = fest.isMine(e.id);
           const thumb = entryThumb(e.endingId, e.illustration);
@@ -605,6 +607,18 @@ async function showFestival(keepScroll = false) {
         })
         .join('')}
     </ul>
+    ${list.length > CARD_RANKS ? `<section class="card more-ranks">
+      <h3>${CARD_RANKS + 1}위부터</h3>
+      <ol class="name-list" start="${CARD_RANKS + 1}">
+        ${list
+          .slice(CARD_RANKS)
+          .map((e) => {
+            const mine = fest.isMine(e.id);
+            return `<li class="${mine ? 'mine' : ''}"><span>${esc(e.nickname)}</span>${mine ? `<button class="del" data-del="${e.id}">취소</button>` : ''}</li>`;
+          })
+          .join('')}
+      </ol>
+    </section>` : ''}
     <button class="btn" data-act="start">나도 키우러 가기</button>
   `, 'patterned');
   if (keepScroll) window.scrollTo(0, y);
