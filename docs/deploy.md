@@ -11,7 +11,7 @@
 | 페스티벌 출연·응원, 하루 횟수 | `.data/kv.json` | **Upstash Redis** (키 앞에 `rockstar:`) |
 | 생성 일러스트 | `assets/gen/` | **Vercel Blob** |
 
-- 저장소는 환경 변수로 자동 선택돼요. Redis 변수가 있으면 Redis, Blob 토큰이 있으면 Blob, 없으면 로컬 파일.
+- 저장소는 환경 변수로 자동 선택돼요. Redis 변수가 있으면 Redis, Blob 변수(`BLOB_STORE_ID` 또는 `BLOB_READ_WRITE_TOKEN`)가 있으면 Blob, 없으면 로컬 파일.
 - 페스티벌 라인업은 이제 **모두가 같은 목록**을 봐요.
 
 ## 2. 처음 한 번 설정
@@ -24,7 +24,7 @@
    - Build Command, Output Directory: 비워 둠 (기본값)
 3. **Storage 연결.** 프로젝트 → Storage.
    - **Upstash Redis:** 스몰토크에서 쓰는 `kg-phj-chatbot-redis`를 이 프로젝트에도 연결해도 돼요. 모든 키 앞에 `rockstar:`가 붙어서 섞이지 않아요. 연결하면 `KV_REST_API_URL`, `KV_REST_API_TOKEN`이 자동으로 들어가요.
-   - **Blob:** 새 Blob 저장소를 만들고 연결해요. **접근 방식은 Public**으로 만들어야 해요(그림을 화면에 바로 보여주기 때문). 연결하면 `BLOB_READ_WRITE_TOKEN`이 자동으로 들어가요.
+   - **Blob:** 새 Blob 저장소를 만들고 연결해요. **접근 방식은 Public**으로 만들어야 해요(그림을 화면에 바로 보여주기 때문). 연결하면 `BLOB_STORE_ID`(또는 예전 방식 `BLOB_READ_WRITE_TOKEN`)가 자동으로 들어가요. 연결 창의 Prefix는 기본값 `BLOB` 그대로 두세요. **연결 대상 프로젝트가 `kg-phj-rockstar`인지 꼭 확인하세요.**
 4. **환경 변수.** 프로젝트 → Settings → Environment Variables
    - `OPENAI_API_KEY`: 회사 키 (필수)
    - `ILLUSTRATION_DAILY_LIMIT`: 하루 새 생성 한도 (선택, 기본 100)

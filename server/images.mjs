@@ -6,7 +6,8 @@ import { join } from 'node:path';
 import { ROOT } from './env.mjs';
 import * as kv from './kv.mjs';
 
-export const mode = process.env.BLOB_READ_WRITE_TOKEN ? 'blob' : 'file';
+// Vercel Blob: 새 저장소는 OIDC(BLOB_STORE_ID, 토큰은 Vercel이 자동 제공), 예전 저장소는 BLOB_READ_WRITE_TOKEN
+export const mode = process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN ? 'blob' : 'file';
 // 로컬 저장 폴더 (GEN_DIR로 바꿀 수 있음)
 export const GEN = process.env.GEN_DIR || join(ROOT, 'assets', 'gen');
 
