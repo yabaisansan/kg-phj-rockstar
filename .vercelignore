@@ -18,3 +18,10 @@ tools/simulate.mjs
 assets/art/*.png
 !assets/art/stage__pebble.png
 !assets/art/style__ref.png
+
+# 비공개 키
+secret-key
+firebase-public
+.firebase
+firebase.json
+.firebaserc

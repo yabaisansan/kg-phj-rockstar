@@ -1,6 +1,7 @@
 // 사내 락 페스티벌: 서버(/api/festival)에 저장해서 모두가 같은 라인업을 본다.
 // 이 기기에는 기기 id(하루 횟수 제한용)와 내 출연의 관리 코드(취소용)만 저장한다.
 import * as rules from '../engine/festival-rules.mjs';
+import { apiUrl } from './api.js';
 
 const DEVICE = 'rockstar.device.v1';
 const MINE = 'rockstar.fest.mine.v2'; // { 출연 id: 관리 코드 }
@@ -37,7 +38,7 @@ const mine = () => store.get(MINE, {});
 
 async function api(method, body) {
   try {
-    const res = await fetch('api/festival', {
+    const res = await fetch(apiUrl('api/festival'), {
       method,
       headers: body ? { 'Content-Type': 'application/json' } : undefined,
       body: body ? JSON.stringify(body) : undefined,

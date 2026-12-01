@@ -39,10 +39,23 @@ export function readJson(req, max = 16 * 1024) {
   });
 }
 
+// 다른 주소에서 여는 화면(Firebase Hosting)이 API를 부를 수 있게 허용할 출처
+const ALLOWED_ORIGINS = ['https://kg-phj-deploy.web.app', 'https://kg-phj-deploy.firebaseapp.com'];
+function cors(req) {
+  const origin = req.headers.origin;
+  return ALLOWED_ORIGINS.includes(origin)
+    ? { 'Access-Control-Allow-Origin': origin, 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin' }
+    : {};
+}
+
 // Node http 요청 하나를 처리 (로컬 서버·Vercel 함수 공통)
 export async function serveApi(req, res, path) {
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, cors(req));
+    return res.end();
+  }
   const body = req.method === 'POST' ? await readJson(req) : null;
   const r = req.method === 'POST' && body === null ? { code: 400, body: { ok: false, error: 'bad json' } } : await handle(req.method, path, body, clientIp(req));
-  res.writeHead(r.code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+  res.writeHead(r.code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', ...cors(req) });
   res.end(JSON.stringify(r.body));
 }

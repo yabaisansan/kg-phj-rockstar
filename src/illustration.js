@@ -1,3 +1,4 @@
+import { apiUrl } from './api.js';
 // 엔딩 일러스트: 장르 엔딩은 서버 API로 조합 생성, 개그 엔딩은 고정 그림.
 // 서버가 없거나(정적 호스팅) 키가 없으면 fallback → SVG 캐릭터를 그대로 둔다.
 
@@ -24,7 +25,7 @@ function timeoutSignal(ms) {
 
 export async function requestIllustration(combo) {
   try {
-    const res = await fetch('api/illustration', {
+    const res = await fetch(apiUrl('api/illustration'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(combo),

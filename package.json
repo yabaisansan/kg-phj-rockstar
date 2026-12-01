@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node tools/serve.mjs",
     "dev": "node tools/serve.mjs --lan",
-    "simulate": "node tools/simulate.mjs"
+    "simulate": "node tools/simulate.mjs",
+    "build:firebase": "node tools/build-firebase.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0"
