@@ -67,3 +67,25 @@
 - **`?debug` 주소는 누구나 열 수 있어요.** 미니게임 결과와 주사위를 고를 수 있고, 도감에서 생성 테스트도 돼요. 생성은 하루 한도 안에서만 돼요.
 - 로그인이 없어서 응원·신청 횟수 제한은 기기 id와 IP 기준이에요. 브라우저 데이터를 지우면 다시 응원할 수 있어요. 응원 점수 상한(30)으로 영향을 제한해요.
 - 닉네임은 이미지 프롬프트에 쓰지 않아요. 비속어 목록은 `engine/festival-rules.mjs`에 있어요.
+
+## 7. Firebase Hosting (두 번째 주소)
+
+**주소: https://kg-phj-deploy.web.app** (Firebase 프로젝트 `kg-phj-deploy`)
+
+- Firebase에는 **게임 화면만** 올려요. 일러스트 생성·페스티벌 API는 Vercel(`kg-phj-rockstar.vercel.app`)이 처리해요. 그래서 두 주소의 라인업과 생성 그림은 같아요.
+  - `src/api.js`가 Firebase 주소에서 열렸을 때만 Vercel API를 불러요.
+  - Vercel API는 Firebase 주소(`kg-phj-deploy.web.app`, `.firebaseapp.com`)에서 오는 요청만 추가로 허용해요(`server/routes.mjs`의 CORS).
+- Firebase에서 API까지 돌리려면 Cloud Functions가 필요한데, 유료(Blaze) 요금제와 추가 권한이 있어야 해요. 지금 키는 Hosting 배포 권한만 있어요.
+
+**다시 배포하기**
+
+```bash
+npm run build:firebase
+```
+
+```bash
+GOOGLE_APPLICATION_CREDENTIALS="$PWD/secret-key/<키 파일>.json" npx -y firebase-tools deploy --only hosting --project kg-phj-deploy --non-interactive
+```
+
+- `build:firebase`는 허용 목록(index.html, src, engine, data, 게임용 그림)만 `firebase-public/`에 모아요. `secret-key/`, `.env`, 문서는 들어가지 않아요.
+- **`secret-key/`의 비공개 키는 `.gitignore`, `.vercelignore`에 들어 있어요.** GitHub에 올리거나 다른 사람에게 보내지 마세요. 유출되면 Firebase 콘솔 → 프로젝트 설정 → 서비스 계정에서 키를 삭제하고 새로 만들어요.
